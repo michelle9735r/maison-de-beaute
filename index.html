@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison de Beauté | The Art of Timeless Beauty, Dubai</title>
+<meta name="description" content="Maison de Beauté, luxury makeup artistry in Dubai. Signature looks, bridal beauty and evening makeup, by appointment.">
+<meta name="theme-color" content="#30251F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F4EF;--champagne:#D8C4A5;--beige:#E9E0D5;--espresso:#30251F;--white:#FFFFFF;--taupe:#7d7065;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--white);color:var(--espresso);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--champagne);outline-offset:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--taupe);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h2 em,h1 em{font-style:italic;color:var(--taupe)}
+.rule{width:56px;height:1px;background:var(--champagne);margin:22px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--champagne);padding:15px 30px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;background:transparent;cursor:pointer;transition:background .5s,color .5s,border-color .5s}
+.btn:hover,.btn:focus-visible{background:var(--champagne);color:var(--espresso)}
+.btn-dark{background:var(--espresso);color:var(--white);border-color:var(--espresso)}
+.btn-dark:hover{background:transparent;color:var(--espresso)}
+.btn-light{color:var(--white)}
+.btn-light:hover{color:var(--espresso)}
+.txt-link{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border-bottom:1px solid var(--champagne);padding-bottom:4px}
+.note{font-size:12px;color:var(--taupe);letter-spacing:.03em}
+
+/* Image system: real image when it loads, styled panel if it doesn't. Never a broken icon. */
+.ph{position:relative;overflow:hidden;background:linear-gradient(170deg,var(--beige),var(--ivory))}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ph img.broken{display:none}
+.ph .fb{position:absolute;inset:14px;border:1px solid rgba(216,196,165,.55);display:flex;align-items:flex-end;padding:18px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
+.ph:not(.has-img) img{display:none}
+
+/* Announcement + header */
+.announce{background:var(--espresso);color:var(--beige);text-align:center;font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:9px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--beige)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--serif);font-size:21px;letter-spacing:.07em;white-space:nowrap}
+.logo em{font-style:italic;color:var(--taupe);font-size:.85em}
+.menu{display:flex;gap:34px;list-style:none}
+.menu a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--champagne);transition:width .5s}
+.menu a:hover::after{width:100%}
+.nav .btn{padding:11px 18px;font-size:11px}
+.burger{display:none;background:none;border:0;cursor:pointer;width:34px;height:24px;position:relative}
+.burger span{position:absolute;left:0;right:0;height:1px;background:var(--espresso);transition:transform .4s,opacity .3s}
+.burger span:nth-child(1){top:6px}.burger span:nth-child(2){bottom:6px}
+.burger[aria-expanded="true"] span:nth-child(1){top:11px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){bottom:11px;transform:rotate(-45deg)}
+@media(max-width:1000px){
+  .menu{position:fixed;top:0;right:0;bottom:0;width:min(360px,86vw);background:var(--white);flex-direction:column;align-items:flex-start;justify-content:center;padding:40px;gap:30px;transform:translateX(100%);transition:transform .6s cubic-bezier(.2,.7,.2,1);border-left:1px solid var(--beige);box-shadow:-20px 0 60px rgba(48,37,31,.08)}
+  .menu.open{transform:none}
+  .menu a{font-family:var(--serif);font-size:24px;letter-spacing:.02em;text-transform:none}
+  .burger{display:block;z-index:60}
+  .nav .btn{display:none}
+}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100svh - 110px);display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:var(--espresso)}
+.hero .ph{position:absolute;inset:0;background:var(--espresso)}
+.hero .ph img{position:absolute;inset:0;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.11) translate3d(-1.2%,-.6%,0)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(48,37,31,.72) 0%,rgba(48,37,31,.25) 60%,rgba(48,37,31,.1) 100%),linear-gradient(to top,rgba(48,37,31,.65),transparent 45%)}
+.hero-body{position:relative;z-index:2;padding:0 0 clamp(60px,10vh,110px);max-width:760px}
+.hero .eyebrow{color:var(--champagne)}
+.hero h1{font-size:clamp(50px,8vw,112px);margin:18px 0 22px;letter-spacing:-.01em}
+.hero h1 em{color:var(--champagne)}
+.hero p.lead{font-size:clamp(16px,1.5vw,19px);color:#eadfce;max-width:480px;margin-bottom:40px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:16px}
+.hero-foot{position:absolute;z-index:2;left:0;right:0;bottom:26px;display:flex;justify-content:space-between;padding:0 clamp(20px,5vw,64px);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#d9cdbd}
+.anim{opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.anim.in{opacity:1;transform:none}
+.hero .anim:nth-child(2){transition-delay:.2s}.hero .anim:nth-child(3){transition-delay:.35s}.hero .anim:nth-child(4){transition-delay:.5s}
+@media(max-width:600px){.hero-foot span:nth-child(2){display:none}}
+
+/* Intro */
+.intro{padding:clamp(90px,13vh,150px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.intro .ph{aspect-ratio:4/5}
+.intro p.body{margin-top:24px;max-width:480px;color:#5a4c42}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+
+/* Services */
+.services{background:var(--ivory);padding:clamp(90px,12vh,140px) 0}
+.sec-head{text-align:center;margin-bottom:64px}
+.sec-head .rule{margin:22px auto}
+.svc-list{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.svc{background:var(--white);display:flex;flex-direction:column;border:1px solid var(--beige);transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(48,37,31,.25)}
+.svc .ph{aspect-ratio:4/3}
+.svc:hover .ph img{transform:scale(1.05)}
+.svc .body{padding:30px 30px 34px;display:flex;flex-direction:column;flex:1}
+.svc .num{font-family:var(--serif);font-style:italic;color:var(--champagne);font-size:18px}
+.svc h3{font-size:26px;margin:8px 0 10px}
+.svc p{color:#5a4c42;font-size:15px}
+.svc .meta{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--beige);margin-top:24px;font-size:13px;color:var(--taupe)}
+.svc .meta strong{font-family:var(--serif);font-weight:400;font-size:21px;color:var(--espresso)}
+.svc .txt-link{display:inline-block;margin-top:20px;align-self:flex-start}
+@media(max-width:960px){.svc-list{grid-template-columns:1fr}}
+@media(min-width:961px) and (max-width:1100px){.svc-list{grid-template-columns:1fr 1fr}}
+
+/* Portfolio */
+.portfolio{padding:clamp(90px,12vh,140px) 0}
+.pf-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:26px;margin-bottom:50px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 26px}
+.filters button{background:none;border:0;cursor:pointer;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);padding:6px 0;border-bottom:1px solid transparent;transition:color .4s,border-color .4s}
+.filters button[aria-pressed="true"],.filters button:hover{color:var(--espresso);border-color:var(--champagne)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start}
+.tile{position:relative;grid-column:span 4;border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%;text-align:left;overflow:hidden}
+.tile .ph{aspect-ratio:4/5}
+.tile:nth-child(4n+2){grid-column:span 5}
+.tile:nth-child(4n+2) .ph{aspect-ratio:5/6}
+.tile:nth-child(4n+3){grid-column:span 3;margin-top:70px}
+.tile:nth-child(4n+3) .ph{aspect-ratio:3/4}
+.tile:nth-child(4n+4){grid-column:span 4}
+.tile:nth-child(4n+4) .ph{aspect-ratio:1/1}
+.tile:hover .ph img{transform:scale(1.06)}
+.tile .ph::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,0);transition:border-color .6s;z-index:1}
+.tile:hover .ph::after{border-color:rgba(255,255,255,.75)}
+.tile .cap{padding:16px 2px 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;display:flex;justify-content:space-between}
+.tile .cap small{color:var(--taupe);letter-spacing:.12em}
+.tile.hide{display:none}
+@media(max-width:800px){.gallery{grid-template-columns:1fr 1fr;gap:16px}.tile,.tile:nth-child(n){grid-column:span 1;margin-top:0}.tile .ph{aspect-ratio:3/4!important}}
+@media(max-width:480px){.gallery{grid-template-columns:1fr}}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(30,23,19,.94);display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,56px);flex-direction:column}
+.lb.open{display:flex;animation:fade .45s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb-stage{max-height:84vh;max-width:min(900px,100%);display:flex;align-items:center;justify-content:center}
+.lb-stage img{max-height:84vh;max-width:100%;object-fit:contain}
+.lb-cap{color:var(--beige);font-family:var(--serif);font-style:italic;font-size:18px;margin-top:18px;text-align:center}
+.lb-btn{position:absolute;background:none;border:0;color:var(--beige);cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:12px}
+.lb-close{top:14px;right:18px}
+.lb-prev{left:14px;top:50%}.lb-next{right:14px;top:50%}
+@media(max-width:600px){.lb-prev,.lb-next{top:auto;bottom:26px}}
+
+/* Artist */
+.artist{background:var(--espresso);color:#e9e0d5;padding:clamp(90px,12vh,150px) 0;display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,110px);align-items:center}
+.artist h2{color:var(--white)}
+.artist h2 em{color:var(--champagne)}
+.artist .eyebrow{color:var(--champagne)}
+.artist p.body{margin-top:20px;color:#d6c9b8;max-width:520px}
+.artist .ph{aspect-ratio:3/4;background:#4a3d33}
+.creds{list-style:none;margin-top:30px;border-top:1px solid rgba(216,196,165,.3)}
+.creds li{padding:14px 0;border-bottom:1px solid rgba(216,196,165,.3);font-size:14px;display:flex;justify-content:space-between;gap:20px}
+.creds li span:last-child{color:var(--champagne);font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:860px){.artist{grid-template-columns:1fr}}
+
+/* Bridal */
+.bridal{padding:clamp(90px,12vh,150px) 0;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.bridal .ph{aspect-ratio:4/5}
+.steps{list-style:none;margin:34px 0 40px}
+.steps li{display:grid;grid-template-columns:52px 1fr;padding:18px 0;border-top:1px solid var(--beige)}
+.steps li:last-child{border-bottom:1px solid var(--beige)}
+.steps .n{font-family:var(--serif);font-style:italic;color:var(--champagne);font-size:18px}
+.steps strong{display:block;font-weight:500;font-size:14px;letter-spacing:.04em}
+.steps span.d{color:#5a4c42;font-size:15px}
+@media(max-width:860px){.bridal{grid-template-columns:1fr}}
+
+/* Testimonials */
+.testi{background:var(--ivory);padding:clamp(90px,12vh,130px) 0;text-align:center}
+.quote{max-width:820px;margin:44px auto 0;min-height:200px;transition:opacity .6s}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.7vw,32px);line-height:1.5}
+.quote cite{display:block;margin-top:26px;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:30px}
+.dots button{width:30px;height:2px;border:0;background:var(--beige);cursor:pointer;padding:0;transition:background .4s}
+.dots button[aria-current="true"]{background:var(--espresso)}
+
+/* Booking */
+.book{padding:clamp(90px,12vh,150px) 0;display:grid;grid-template-columns:4fr 7fr;gap:clamp(40px,7vw,110px)}
+.book-side p.body{margin-top:20px;color:#5a4c42;max-width:380px}
+.book-side .contact{margin-top:36px;font-size:14px;line-height:2.2}
+.book-side .contact a{border-bottom:1px solid var(--champagne)}
+.wa-btn{margin-top:28px;background:#25D366;border-color:#25D366;color:var(--white)}
+.wa-btn:hover{background:transparent;color:#1d9e52;border-color:#25D366}
+form.req{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;background:var(--ivory);border:1px solid var(--beige);padding:clamp(26px,4vw,52px)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);font-weight:500}
+.field label em{font-style:normal;color:var(--champagne)}
+.field input,.field select,.field textarea{background:transparent;border:0;border-bottom:1px solid var(--champagne);padding:8px 0;font-size:15px;outline:none;border-radius:0;transition:border-color .4s}
+.field textarea{resize:vertical;min-height:88px}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--espresso)}
+.field .err{font-size:12px;color:#8a4b3c;display:none}
+.field.bad input,.field.bad select{border-bottom-color:#8a4b3c}
+.field.bad .err{display:block}
+.form-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.form-foot small{color:var(--taupe);font-size:12px;max-width:420px}
+.success{grid-column:1/-1;display:none;text-align:center;padding:40px 10px}
+.success h3{font-size:36px;font-style:italic}
+.success p{max-width:460px;margin:18px auto 30px;color:#5a4c42}
+form.req.done .fields{display:none}
+form.req.done .success{display:block}
+.fields{display:contents}
+@media(max-width:860px){.book{grid-template-columns:1fr}form.req{grid-template-columns:1fr}}
+
+/* Instagram */
+.insta{padding:0 0 clamp(90px,12vh,130px)}
+.insta-head{text-align:center;margin-bottom:44px}
+.insta-head .txt-link{margin-top:24px;display:inline-block}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.insta-grid a{aspect-ratio:1/1}
+.insta-grid a:hover img{transform:scale(1.07)}
+@media(max-width:700px){.insta-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Footer */
+footer{background:var(--espresso);color:#d6c9b8;padding:80px 0 34px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:50px}
+footer .logo{color:var(--white);font-size:24px}
+footer .logo em{color:var(--champagne)}
+footer p.body{font-size:14px;margin-top:18px;max-width:320px}
+footer h4{font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne);margin-bottom:18px}
+footer ul{list-style:none}
+footer li{margin-bottom:10px;font-size:14px}
+footer li a:hover{color:var(--champagne)}
+.foot-bottom{margin-top:64px;padding-top:26px;border-top:1px solid rgba(216,196,165,.22);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:11px;letter-spacing:.12em;color:#a89a88}
+@media(max-width:800px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.anim{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="announce">A private beauty experience in Dubai · Appointments by request</div>
+
+<header>
+  <nav class="wrap nav" aria-label="Primary">
+    <a href="#home" class="logo" aria-label="Maison de Beauté home">MAISON <em>de</em> BEAUTÉ</a>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#artist">The Artist</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn">Request an appointment</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="ph has-img"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=2000&q=80" alt="Bridal makeup portrait with luminous skin and soft champagne eye makeup" fetchpriority="high" data-fb="hero"></div>
+  <div class="wrap hero-body">
+    <p class="eyebrow anim">Luxury Makeup Artistry · Dubai</p>
+    <h1 class="anim">Maison de Beauté</h1>
+    <p class="lead anim">The Art of Timeless Beauty. Refined makeup artistry for the moments you want to remember.</p>
+    <div class="actions anim">
+      <a href="#portfolio" class="btn btn-light">Explore the looks</a>
+      <a href="#contact" class="btn btn-light" style="background:var(--champagne);color:var(--espresso);border-color:var(--champagne)">Request an appointment</a>
+    </div>
+  </div>
+  <div class="hero-foot"><span>Beauty that feels like you</span><span>Dubai, UAE</span><span>By appointment</span></div>
+</section>
+
+<section class="wrap intro" id="philosophy">
+  <div class="anim">
+    <div class="ph has-img"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80" alt="Makeup artist applying soft natural makeup to a client" loading="lazy" data-fb="philosophy"></div>
+  </div>
+  <div class="anim">
+    <p class="eyebrow">The Philosophy</p>
+    <div class="rule"></div>
+    <h2>Not a new face. <em>Your most beautiful expression.</em></h2>
+    <p class="body">At Maison de Beauté, makeup is an art of quiet confidence. Every look begins with listening, thoughtful detail and an appreciation for the beauty that is already yours.</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head anim">
+      <p class="eyebrow">Signature Services</p>
+      <div class="rule"></div>
+      <h2>Considered artistry, <em>by appointment</em></h2>
+      <p class="note" style="margin-top:14px">Prices are illustrative demonstration figures.</p>
+    </div>
+    <div class="svc-list">
+      <article class="svc anim">
+        <div class="ph has-img"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="Makeup artist applying foundation with a sponge" loading="lazy" data-fb="svc1"></div>
+        <div class="body">
+          <span class="num">i.</span>
+          <h3>The Signature Look</h3>
+          <p>Polished, luminous makeup tailored to your features.</p>
+          <div class="meta"><span>60–75 min</span><span>From <strong>AED 450</strong></span></div>
+          <a href="#contact" class="txt-link">Enquire</a>
+        </div>
+      </article>
+      <article class="svc anim">
+        <div class="ph has-img"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" alt="Bride seated with a bouquet on her wedding day" loading="lazy" data-fb="svc2"></div>
+        <div class="body">
+          <span class="num">ii.</span>
+          <h3>The Bridal Experience</h3>
+          <p>A considered, camera-ready look for your most meaningful day.</p>
+          <div class="meta"><span>90–120 min</span><span>From <strong>AED 1,200</strong></span></div>
+          <a href="#contact" class="txt-link">Enquire</a>
+        </div>
+      </article>
+      <article class="svc anim">
+        <div class="ph has-img"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1000&q=80" alt="Evening makeup at a dressing table with warm lighting" loading="lazy" data-fb="svc3"></div>
+        <div class="body">
+          <span class="num">iii.</span>
+          <h3>Evening &amp; Occasion</h3>
+          <p>A little more drama, with every detail beautifully balanced.</p>
+          <div class="meta"><span>75–90 min</span><span>From <strong>AED 550</strong></span></div>
+          <a href="#contact" class="txt-link">Enquire</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio wrap" id="portfolio">
+  <div class="pf-head anim">
+    <div>
+      <p class="eyebrow">Makeup Portfolio</p>
+      <h2 style="margin-top:14px">Recent <em>work</em></h2>
+    </div>
+    <div class="filters" role="group" aria-label="Filter portfolio">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="Bridal">Bridal</button>
+      <button aria-pressed="false" data-f="Soft Glam">Soft Glam</button>
+      <button aria-pressed="false" data-f="Full Glam">Full Glam</button>
+      <button aria-pressed="false" data-f="Evening">Evening</button>
+      <button aria-pressed="false" data-f="Editorial">Editorial</button>
+    </div>
+  </div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb-btn lb-close" id="lbClose">Close</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">Prev</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <p class="lb-cap" id="lbCap"></p>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">Next</button>
+</div>
+
+<section class="artist" id="artist">
+  <div class="anim">
+    <div class="ph has-img"><img src="https://images.unsplash.com/photo-1607748862156-7c548e7e98f4?auto=format&fit=crop&w=1000&q=80" alt="Portrait of the makeup artist" loading="lazy" data-fb="artist"></div>
+  </div>
+  <div class="anim">
+    <p class="eyebrow">The Artist</p>
+    <div class="rule"></div>
+    <h2>An artist's eye. <em>A personal touch.</em></h2>
+    <p class="body">Maison de Beauté is led by a Dubai-based makeup artist who works closely with each client, from the first consultation to the final detail. Her philosophy is simple: enhance, never disguise.</p>
+    <ul class="creds">
+      <li><span>Professional experience</span><span>Demo · 10+ years</span></li>
+      <li><span>Bridal &amp; editorial work</span><span>Demo</span></li>
+      <li><span>Training &amp; qualifications</span><span>Demo</span></li>
+    </ul>
+    <p class="note" style="margin-top:18px">Biography and credentials are demonstration content.</p>
+  </div>
+</section>
+
+<section class="wrap bridal" id="bridal">
+  <div class="anim">
+    <div class="ph has-img"><img src="https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&w=1200&q=80" alt="Bride with soft satin skin and delicate bridal makeup" loading="lazy" data-fb="bridal"></div>
+  </div>
+  <div class="anim">
+    <p class="eyebrow">Bridal Experience</p>
+    <div class="rule"></div>
+    <h2>Your day. Your beauty. <em>Your moment.</em></h2>
+    <ol class="steps">
+      <li><span class="n">01</span><div><strong>Consultation</strong><span class="d">A relaxed conversation about your skin, style and the feeling you want on the day.</span></div></li>
+      <li><span class="n">02</span><div><strong>Trial appointment</strong><span class="d">A complete look rehearsed in natural light, so nothing is left to chance.</span></div></li>
+      <li><span class="n">03</span><div><strong>Wedding day</strong><span class="d">Dedicated time, with touch-ups and a look that lasts from ceremony to celebration.</span></div></li>
+    </ol>
+    <a href="#contact" class="btn">Request a bridal consultation</a>
+  </div>
+</section>
+
+<section class="testi" aria-label="Testimonials">
+  <div class="wrap">
+    <p class="eyebrow">Kind words</p>
+    <div class="quote" id="quote" aria-live="polite"></div>
+    <div class="dots" id="dots"></div>
+    <p class="note" style="margin-top:26px">Sample testimonials for demonstration. Not verified client reviews.</p>
+  </div>
+</section>
+
+<section class="wrap book" id="contact">
+  <div class="book-side anim">
+    <p class="eyebrow">Appointments</p>
+    <div class="rule"></div>
+    <h2>Request your <em>appointment</em></h2>
+    <p class="body">Share your preferences and the artist will personally confirm availability. Requests are not instant bookings.</p>
+    <div class="contact">
+      Dubai, United Arab Emirates<br>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <a class="btn wa-btn" href="https://wa.me/971500000000?text=Hello%20Maison%20de%20Beaut%C3%A9%2C%20I%27d%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+
+  <form class="req anim" id="req" novalidate>
+    <div class="fields">
+      <div class="field" id="f-name"><label for="name">Full name <em>*</em></label><input id="name" name="name" autocomplete="name" required><span class="err">Please enter your name.</span></div>
+      <div class="field" id="f-email"><label for="email">Email <em>*</em></label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Please enter a valid email.</span></div>
+      <div class="field" id="f-phone"><label for="phone">Mobile number <em>*</em></label><input id="phone" name="phone" type="tel" autocomplete="tel" required><span class="err">Please enter a valid mobile number.</span></div>
+      <div class="field" id="f-service"><label for="service">Makeup service <em>*</em></label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option>The Signature Look</option>
+          <option>The Bridal Experience</option>
+          <option>Evening &amp; Occasion</option>
+        </select><span class="err">Please choose a service.</span></div>
+      <div class="field" id="f-date"><label for="date">Preferred date <em>*</em></label><input id="date" name="date" type="date" required><span class="err">Please choose a date.</span></div>
+      <div class="field" id="f-time"><label for="time">Preferred time <em>*</em></label>
+        <select id="time" name="time" required>
+          <option value="">Select a time</option>
+          <option>Morning</option><option>Afternoon</option><option>Evening</option>
+        </select><span class="err">Please choose a time.</span></div>
+      <div class="field"><label for="edate">Event date <em>(optional)</em></label><input id="edate" name="eventDate" type="date"></div>
+      <div class="field"><label for="eloc">Event location <em>(optional)</em></label><input id="eloc" name="eventLocation" placeholder="Venue or area"></div>
+      <div class="field full"><label for="notes">Additional notes</label><textarea id="notes" name="notes" placeholder="Skin concerns, inspiration, allergies, anything we should know"></textarea></div>
+      <div class="form-foot">
+        <small>Your request goes to the artist, who will contact you to confirm availability.</small>
+        <button class="btn btn-dark" type="submit">Send request</button>
+      </div>
+    </div>
+    <div class="success" role="status" tabindex="-1">
+      <h3>Thank you.</h3>
+      <p>Your appointment request has been received. The artist will contact you personally to confirm availability.</p>
+      <a class="btn" href="https://wa.me/971500000000" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </form>
+</section>
+
+<section class="insta wrap" aria-label="Instagram">
+  <div class="insta-head anim">
+    <p class="eyebrow">Instagram</p>
+    <h2 style="margin-top:14px">Follow the <em>beauty</em></h2>
+    <a class="txt-link" href="https://instagram.com/" target="_blank" rel="noopener">@maisondebeaute</a>
+  </div>
+  <div class="insta-grid" id="insta"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">MAISON <em>de</em> BEAUTÉ</div>
+        <p class="body">Luxury makeup artistry in Dubai. Refined looks for brides, occasions and the moments you want to keep.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <ul><li><a href="#artist">The Artist</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul><li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://wa.me/971500000000" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <ul><li>Dubai, UAE</li><li>By appointment only</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Maison de Beauté. All rights reserved.</span>
+      <span>Demonstration website</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== CONTENT: edit here ===== */
+const U = (id,w=1000)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const PORTFOLIO = [
+  {cat:"Bridal",      title:"Ivory Dawn",       note:"Bridal",      src:U("1487412947147-5cebf100ffc2",1100)},
+  {cat:"Soft Glam",   title:"Morning Veil",     note:"Soft Glam",   src:U("1522337360788-8b13dee7a37e",900)},
+  {cat:"Full Glam",   title:"Champagne Hour",   note:"Full Glam",   src:U("1541643600914-78b084683601",900)},
+  {cat:"Evening",     title:"Velvet Night",     note:"Evening",     src:U("1516975080664-ed2fc6a32937",1000)},
+  {cat:"Editorial",   title:"Quiet Study",      note:"Editorial",   src:U("1500648767791-00dcc994a43e",900)},
+  {cat:"Bridal",      title:"Silk & Light",     note:"Bridal",      src:U("1594465919760-441fe5908ab0",900)},
+  {cat:"Soft Glam",   title:"Honey Skin",       note:"Soft Glam",   src:U("1512496015851-a90fb38ba796",900)},
+  {cat:"Evening",     title:"Ember Line",       note:"Evening",     src:U("1487412720507-e7ab37603c6f",900)}
+];
+const INSTA = [
+  U("1596462502278-27bfdc403348",600),U("1583209814683-c023dd293cc6",600),U("1512496015851-a90fb38ba796",600),
+  U("1560066984-138dadb4c035",600),U("1522337360788-8b13dee7a37e",600),U("1571875257727-256c39da42af",600)
+];
+const TESTIMONIALS = [
+  {q:"She understood exactly the feeling I wanted. I looked like the best version of myself, and I felt at ease all day.", who:"Sample client · Bridal"},
+  {q:"Every detail was considered, from the trial to the final touch. It felt personal from the very first message.", who:"Sample client · Evening"},
+  {q:"Polished, natural and beautifully balanced. Exactly what I hoped for on a busy day.", who:"Sample client · Signature Look"}
+];
+
+/* ===== Image helper: never shows a broken image ===== */
+function imgFallback(img){
+  img.addEventListener('error',()=>{img.classList.add('broken');img.parentElement.classList.remove('has-img');
+    if(!img.parentElement.querySelector('.fb')){const d=document.createElement('div');d.className='fb';d.textContent='Image unavailable';img.parentElement.appendChild(d);}
+  });
+}
+document.querySelectorAll('img[data-fb]').forEach(imgFallback);
+
+/* ===== Mobile nav ===== */
+const menu=document.getElementById('menu'), burger=document.getElementById('burger');
+const setMenu=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');};
+burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){setMenu(false);closeLb();}});
+
+/* ===== Portfolio ===== */
+const gal=document.getElementById('gallery');
+gal.innerHTML=PORTFOLIO.map((p,i)=>`
+  <button class="tile" data-cat="${p.cat}" data-i="${i}" aria-label="Open ${p.title}">
+    <div class="ph has-img"><img src="${p.src}" alt="${p.title}, ${p.cat} makeup look" loading="lazy" data-fb="pf${i}"></div>
+    <div class="cap"><span>${p.title}</span><small>${p.note}</small></div>
+  </button>`).join('');
+gal.querySelectorAll('img').forEach(imgFallback);
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  gal.querySelectorAll('.tile').forEach(t=>t.classList.toggle('hide',f!=='all'&&t.dataset.cat!==f));
+}));
+
+/* ===== Lightbox ===== */
+const lb=document.getElementById('lb'), stage=document.getElementById('lbStage'), cap=document.getElementById('lbCap');
+let visible=[], cur=0, lastFocus=null;
+function show(i){
+  cur=(i+visible.length)%visible.length;
+  const p=PORTFOLIO[visible[cur]];
+  stage.innerHTML=`<img src="${p.src.replace('w=1000','w=1600').replace('w=1100','w=1600').replace('w=900','w=1600')}" alt="${p.title}, ${p.cat} makeup look">`;
+  cap.textContent=`${p.title} · ${p.note}`;
+}
+function openLb(i){
+  visible=[...gal.querySelectorAll('.tile:not(.hide)')].map(t=>+t.dataset.i);
+  lastFocus=document.activeElement;
+  lb.hidden=false; lb.classList.add('open'); document.body.style.overflow='hidden';
+  show(visible.indexOf(i));
+  document.getElementById('lbClose').focus();
+}
+function closeLb(){
+  if(!lb.classList.contains('open'))return;
+  lb.classList.remove('open'); lb.hidden=true; stage.innerHTML=''; document.body.style.overflow='';
+  if(lastFocus)lastFocus.focus();
+}
+gal.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openLb(+t.dataset.i);});
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbNext').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-stage'))closeLb();});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='ArrowLeft')show(cur-1);
+  if(e.key==='ArrowRight')show(cur+1);
+});
+
+/* ===== Instagram grid ===== */
+document.getElementById('insta').innerHTML=INSTA.map((s,i)=>`
+  <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram post ${i+1}" class="ph has-img"><img src="${s}" alt="Makeup detail ${i+1}" loading="lazy" data-fb="ig${i}"></a>`).join('');
+document.querySelectorAll('#insta img').forEach(imgFallback);
+
+/* ===== Testimonials ===== */
+const quote=document.getElementById('quote'), dots=document.getElementById('dots');
+dots.innerHTML=TESTIMONIALS.map((_,i)=>`<button aria-label="Testimonial ${i+1}" data-i="${i}"></button>`).join('');
+let ti=0;
+function showQuote(i){
+  ti=i; quote.style.opacity=0;
+  setTimeout(()=>{
+    quote.innerHTML=`<blockquote>“${TESTIMONIALS[i].q}”</blockquote><cite>${TESTIMONIALS[i].who}</cite>`;
+    quote.style.opacity=1;
+    dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  },300);
+}
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){showQuote(+b.dataset.i);resetTimer();}});
+let timer; function resetTimer(){clearInterval(timer);timer=setInterval(()=>showQuote((ti+1)%TESTIMONIALS.length),7000);}
+showQuote(0); resetTimer();
+
+/* ===== Appointment form ===== */
+const form=document.getElementById('req');
+const rules={
+  name:v=>v.trim().length>1,
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  phone:v=>/^\+?[\d\s()-]{7,20}$/.test(v.trim()),
+  service:v=>!!v, date:v=>!!v, time:v=>!!v
+};
+function check(k){
+  const el=form.elements[k];
+  const ok=rules[k](el.value||'');
+  document.getElementById('f-'+k).classList.toggle('bad',!ok);
+  el.setAttribute('aria-invalid',!ok);
+  return ok;
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let first=null;
+  Object.keys(rules).forEach(k=>{if(!check(k)&&!first)first=form.elements[k];});
+  if(first){first.focus();return;}
+  // Structured payload, ready for Supabase, Formspree, Resend or similar:
+  const payload=Object.fromEntries(new FormData(form).entries());
+  console.info('Appointment request (demo, not sent):',payload);
+  form.classList.add('done');
+  const s=form.querySelector('.success'); s.focus();
+});
+form.querySelectorAll('input,select').forEach(el=>{
+  if(rules[el.name]) el.addEventListener('blur',()=>check(el.name));
+  el.addEventListener('input',()=>{if(rules[el.name]&&el.closest('.field').classList.contains('bad'))check(el.name);});
+});
+
+/* ===== Scroll reveal ===== */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.anim').forEach(el=>io.observe(el));
+document.querySelectorAll('.hero .anim').forEach(el=>requestAnimationFrame(()=>setTimeout(()=>el.classList.add('in'),120)));
+</script>
+</body>
+</html>
